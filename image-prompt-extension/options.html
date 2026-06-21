@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片转 Prompt - 设置</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      background: var(--bg);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+    .form-group {
+      margin-bottom: 24px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .label-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 400;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+    input::placeholder {
+      color: var(--text-muted);
+    }
+    select option {
+      background: var(--bg-card);
+    }
+    .btn-primary {
+      width: 100%;
+      justify-content: center;
+      padding: 12px;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+    .save-status {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 14px;
+      min-height: 24px;
+    }
+    .save-status.success {
+      color: var(--success);
+    }
+    .save-status.error {
+      color: var(--error);
+    }
+    .key-hint {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: rgba(99, 102, 241, 0.08);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .key-hint a {
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+    .key-hint a:hover {
+      text-decoration: underline;
+    }
+    .btn-test {
+      padding: 8px 16px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.15s ease;
+    }
+    .btn-test:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .btn-test:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .test-result {
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .test-result.ok { color: var(--success); }
+    .test-result.fail { color: var(--error); }
+  </style>
+</head>
+<body>
+  <h1>图片转 Prompt</h1>
+  <p class="subtitle">右键图片一键生成 AI 生图 prompt</p>
+
+  <div class="form-group">
+    <label>API Key</label>
+    <div class="label-desc">你的阿里云 DashScope API Key</div>
+    <input type="password" id="api-key" placeholder="sk-xxxxxxxxxxxx" autocomplete="off">
+    <div class="key-hint">
+      在 <a href="https://dashscope.aliyun.com" target="_blank">DashScope 控制台</a> 创建 API Key。
+      支持 Qwen-VL-Plus 和 Qwen-VL-Max 模型。
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>模型</label>
+    <div class="label-desc">选择使用的视觉模型</div>
+    <select id="model">
+      <option value="qwen-vl-plus">Qwen-VL-Plus（推荐，速度快）</option>
+      <option value="qwen-vl-max">Qwen-VL-Max（精度更高）</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>API Endpoint（可选）</label>
+    <div class="label-desc">如果需要使用代理，可以修改地址</div>
+    <input type="text" id="endpoint" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions">
+  </div>
+
+  <button id="save-btn" class="btn btn-primary">保存设置</button>
+  <div id="save-status" class="save-status"></div>
+
+  <button id="test-btn" class="btn-test">测试连接</button>
+  <div id="test-result" class="test-result"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

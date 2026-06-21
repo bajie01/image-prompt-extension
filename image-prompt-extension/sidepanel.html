@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片 Prompt</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 空状态 -->
+    <div id="empty-state" class="state active">
+      <div class="empty-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect x="4" y="8" width="40" height="32" rx="4" stroke="#94A3B8" stroke-width="2.5" fill="none"/>
+          <circle cx="16" cy="20" r="4" stroke="#94A3B8" stroke-width="2" fill="none"/>
+          <path d="M6 36L18 24L28 34L36 24L44 36" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <p class="empty-text">右键点击网页中的图片</p>
+      <p class="empty-hint">选择「获取 AI Prompt」即可生成</p>
+    </div>
+
+    <!-- 加载 -->
+    <div id="loading-state" class="state">
+      <div class="spinner"></div>
+      <p class="loading-text">正在分析图片...</p>
+      <p class="loading-hint">AI 正在识别图片内容并生成 prompt</p>
+    </div>
+
+    <!-- 错误 -->
+    <div id="error-state" class="state">
+      <div class="error-icon">!</div>
+      <p class="error-title">出错了</p>
+      <p id="error-message" class="error-text"></p>
+    </div>
+
+    <!-- 结果 -->
+    <div id="result-state" class="state">
+      <div class="result-header">
+        <p id="analysis-text" class="analysis-text"></p>
+      </div>
+
+      <!-- 构图细节 -->
+      <div id="composition-section" class="composition-section hidden">
+        <div class="section-title">构图分析</div>
+        <div id="composition-grid" class="composition-grid"></div>
+        <div id="key-elements" class="key-elements hidden"></div>
+      </div>
+
+      <!-- Prompt Tab 切换 -->
+      <div id="model-tabs" class="model-tabs">
+        <button class="tab active" data-model="midjourney">Midjourney</button>
+        <button class="tab" data-model="dalle3">DALL·E 3</button>
+        <button class="tab" data-model="stable_diffusion">SD</button>
+        <button class="tab" data-model="flux">Flux</button>
+        <button class="tab" data-model="tongyi_wanxiang">通义万相</button>
+      </div>
+
+      <!-- Prompt 内容 -->
+      <div class="prompt-area">
+        <div class="prompt-label">
+          <span id="model-label">Midjourney</span>
+          <span id="model-note" class="model-note"></span>
+        </div>
+        <div class="prompt-content">
+          <pre id="prompt-text" class="prompt-text"></pre>
+          <div id="negative-section" class="negative-section hidden">
+            <div class="negative-label">Negative Prompt</div>
+            <pre id="negative-text" class="prompt-text negative"></pre>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="copy-btn" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            复制 Prompt
+          </button>
+        </div>
+      </div>
+
+      <!-- 历史记录 -->
+      <div class="recent-section">
+        <div class="recent-header">
+          <span>历史记录</span>
+          <button id="clear-history-btn" class="btn-text">清空</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
